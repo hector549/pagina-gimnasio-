@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimnasio Titán</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Gimnasio Titán</h1>
+        <p>Forja tu mejor versión</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link activo" data-target="pantalla-inicio">Inicio y Servicios</a></li>
+            <li><a href="#" class="nav-link" data-target="pantalla-horarios">Horarios</a></li>
+            <li><a href="#" class="nav-link" data-target="pantalla-herramientas">Herramientas Extras</a></li>
+            <li><a href="#" class="nav-link" data-target="pantalla-inscripcion">Inscripción</a></li>
+            <li><button id="btn-cambiar-color">🌙 Tema Oscuro</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- PANTALLA 1: Inicio y Servicios -->
+        <div id="pantalla-inicio" class="pantalla activa">
+            <section id="inicio">
+                <h2>BIENVENIDO A TITÁN</h2>
+                <p>Contamos con el mejor equipo, entrenadores certificados y un ambiente diseñado para que alcances tus metas.</p>
+                <ul class="lista-inicio">
+                    <li>✓ Máquinas de última generación</li>
+                    <li>✓ Clases grupales variadas</li>
+                    <li>✓ Asesoría nutricional</li>
+                </ul>
+                <button class="btn-personalizado nav-btn-redirect" data-target="pantalla-inscripcion">Únete Ahora</button>
+            </section>
+
+            <section id="servicios">
+                <h2>Nuestros Servicios</h2>
+                <div class="grid-tarjetas">
+                    <div class="tarjeta">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Pesas">
+                        <div class="contenido-tarjeta">
+                            <h3>Zona de Pesas</h3>
+                            <p>Amplia variedad de mancuernas, barras y discos para tu entrenamiento.</p>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Cardio">
+                        <div class="contenido-tarjeta">
+                            <h3>Cardio y Spinning</h3>
+                            <p>Caminadoras, elípticas y bicicletas estáticas de alta tecnología.</p>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Crossfit">
+                        <div class="contenido-tarjeta">
+                            <h3>Entrenamiento Funcional</h3>
+                            <p>Área libre para crossfit, calistenia y acondicionamiento metabólico.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PANTALLA 2: Horarios -->
+        <div id="pantalla-horarios" class="pantalla">
+            <section id="horarios">
+                <h2>Horarios de Atención</h2>
+                <div class="tarjeta-horario">
+                    <div class="icono-reloj">
+                        <svg viewBox="0 0 24 24" width="45" height="45" stroke="#666" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 15 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="contenido-horario">
+                        <h3>Horario</h3>
+                        <table class="tabla-simple">
+                            <tbody>
+                                <tr><td>Lun a Vie</td><td>6h - 23h</td></tr>
+                                <tr><td>Sáb</td><td>8h - 18h (Cierre temprano)</td></tr>
+                                <tr><td>Dom/Feriados</td><td>8h - 16h</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="nota-salas"><strong>Nota:</strong> Nuestras 3 salas están <strong>siempre disponibles</strong> en estos horarios.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PANTALLA 3: Herramientas Extras (Asistente de Entrenamiento + Calculadora IMC) -->
+        <div id="pantalla-herramientas" class="pantalla">
+            <section>
+                <h2>Asistente de Entrenamiento</h2>
+                <div class="grid-herramientas">
+                    <!-- Caja 1: Contador y Temporizador (flujo original + persistencia) -->
+                    <div class="caja-herramienta avanzada">
+                        <h3>Registro de Series</h3>
+                        <p>Lleva el control de tus repeticiones y descansos.</p>
+                        
+                        <div class="controles-contador">
+                            <button class="btn-contador" id="btn-restar">-</button>
+                            <div class="display-contador">
+                                <span id="valor-contador">0</span>
+                                <small>Reps</small>
+                            </div>
+                            <button class="btn-contador" id="btn-sumar">+</button>
+                        </div>
+
+                        <div class="acciones-herramienta">
+                            <button class="btn-personalizado secundario" id="btn-guardar">Guardar Serie</button>
+                            <button class="btn-personalizado secundario" id="btn-descanso">⏱ Descanso (60s)</button>
+                        </div>
+                        
+                        <div id="display-temporizador" style="display: none;">
+                            Tiempo restante: <span id="tiempo-restante">60</span>s
+                        </div>
+
+                        <div class="historial-contenedor">
+                            <h4>Historial del Ejercicio actual:</h4>
+                            <ul id="lista-series"></ul>
+                            <button id="btn-reiniciar-rutina" style="display: none;">Limpiar todo</button>
+                        </div>
+                    </div>
+
+                    <!-- Caja 2: Funcionalidad adicional (Calculadora rápida de IMC) -->
+                    <div class="caja-herramienta avanzada">
+                        <h3>Calculadora Rápida de IMC</h3>
+                        <p>Calcula tu Índice de Masa Corporal y recibe una recomendación de área.</p>
+
+                        <form id="form-imc" class="form-imc" novalidate>
+                            <div class="grupo-form">
+                                <label for="peso-imc">Peso (kg):</label>
+                                <input type="number" id="peso-imc" min="25" max="300" step="0.1" placeholder="Ej. 72">
+                            </div>
+                            <div class="grupo-form">
+                                <label for="estatura-imc">Estatura (cm):</label>
+                                <input type="number" id="estatura-imc" min="100" max="240" placeholder="Ej. 175">
+                            </div>
+                            <div class="mensaje-error" id="error-imc">Ingresa un peso y estatura válidos.</div>
+                            <button type="submit" class="btn-personalizado secundario">Calcular IMC</button>
+                        </form>
+
+                        <div id="resultado-imc" class="caja-resultado-imc" style="display: none;"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PANTALLA 4: Inscripción (Formulario Validado + Gestión de Registros) -->
+        <div id="pantalla-inscripcion" class="pantalla">
+            <section id="inscripcion">
+                <h2>Únete al Equipo</h2>
+                <div id="inscripcion-contenedor">
+                    <form id="form-registro" novalidate>
+                        <div class="grupo-form">
+                            <label for="nombre">Nombre Completo:</label>
+                            <input type="text" id="nombre" placeholder="Ej. Juan Pérez">
+                            <div class="mensaje-error" id="error-nombre">El nombre es obligatorio.</div>
+                        </div>
+                        <div class="grupo-form">
+                            <label for="email">Correo Electrónico:</label>
+                            <input type="email" id="email" placeholder="tu@correo.com">
+                            <div class="mensaje-error" id="error-email">Ingresa un correo electrónico válido (debe incluir @).</div>
+                        </div>
+                        <div class="grupo-form">
+                            <label for="plan">Selecciona tu Plan:</label>
+                            <select id="plan" name="plan">
+                                <option value="basico">Plan Básico ($300/mes)</option>
+                                <option value="pro">Plan Pro ($500/mes)</option>
+                                <option value="vip">Plan VIP ($800/mes)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-personalizado">Enviar Registro</button>
+                        <div class="mensaje-exito" id="msj-exito">¡Registro enviado con éxito!</div>
+                    </form>
+
+                    <!-- Listado persistente de solicitudes registradas -->
+                    <div class="historial-contenedor">
+                        <div class="cabecera-registros">
+                            <h4>Solicitudes Guardadas:</h4>
+                            <button type="button" id="btn-borrar-registros" class="btn-eliminar-todo" style="display: none;">Eliminar todas</button>
+                        </div>
+                        <ul id="lista-inscripciones"></ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Gimnasio Titán. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
