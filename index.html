@@ -101,22 +101,21 @@
                         <p>Lleva el control de tus repeticiones y descansos.</p>
                         
                         <div class="controles-contador">
-                            <button class="btn-contador" id="btn-restar">-</button>
+                            <button class="btn-contador" id="btn-restar" aria-label="Restar repetición">-</button>
                             <div class="display-contador">
                                 <span id="valor-contador">0</span>
                                 <small>Reps</small>
                             </div>
-                            <button class="btn-contador" id="btn-sumar">+</button>
+                            <button class="btn-contador" id="btn-sumar" aria-label="Sumar repetición">+</button>
                         </div>
 
                         <div class="acciones-herramienta">
                             <button class="btn-personalizado secundario" id="btn-guardar">Guardar Serie</button>
                             <button class="btn-personalizado secundario" id="btn-descanso">⏱ Descanso (60s)</button>
+                            <button type="button" class="btn-borrar-item" id="btn-cancelar-descanso" style="display: none;">Cancelar</button>
                         </div>
                         
-                        <div id="display-temporizador" style="display: none;">
-                            Tiempo restante: <span id="tiempo-restante">60</span>s
-                        </div>
+                        <div id="display-temporizador" style="display: none;"></div>
 
                         <div class="historial-contenedor">
                             <h4>Historial del Ejercicio actual:</h4>
@@ -158,12 +157,12 @@
                         <div class="grupo-form">
                             <label for="nombre">Nombre Completo:</label>
                             <input type="text" id="nombre" placeholder="Ej. Juan Pérez">
-                            <div class="mensaje-error" id="error-nombre">El nombre es obligatorio.</div>
+                            <div class="mensaje-error" id="error-nombre">El nombre debe tener al menos 3 letras y solo contener letras y espacios.</div>
                         </div>
                         <div class="grupo-form">
                             <label for="email">Correo Electrónico:</label>
                             <input type="email" id="email" placeholder="tu@correo.com">
-                            <div class="mensaje-error" id="error-email">Ingresa un correo electrónico válido (debe incluir @).</div>
+                            <div class="mensaje-error" id="error-email">Ingresa un correo electrónico válido (ej. usuario@dominio.com).</div>
                         </div>
                         <div class="grupo-form">
                             <label for="plan">Selecciona tu Plan:</label>
@@ -177,11 +176,28 @@
                         <div class="mensaje-exito" id="msj-exito">¡Registro enviado con éxito!</div>
                     </form>
 
+                    <!-- Panel de Estadísticas en Tiempo Real -->
+                    <div id="panel-estadisticas" class="panel-estadisticas">
+                        <h4>Estadísticas en Tiempo Real</h4>
+                        <p>Total de inscritos: <strong id="stat-total">0</strong></p>
+                        <p>Por plan: <strong id="stat-planes">Básico: 0 | Pro: 0 | VIP: 0</strong></p>
+                        <p>Ingreso mensual estimado: <strong id="stat-ingresos">$0 MXN</strong></p>
+                    </div>
+
                     <!-- Listado persistente de solicitudes registradas -->
                     <div class="historial-contenedor">
                         <div class="cabecera-registros">
                             <h4>Solicitudes Guardadas:</h4>
-                            <button type="button" id="btn-borrar-registros" class="btn-eliminar-todo" style="display: none;">Eliminar todas</button>
+                            <div class="acciones-registros">
+                                <select id="filtro-plan" aria-label="Filtrar solicitudes por plan">
+                                    <option value="todos">Todos los planes</option>
+                                    <option value="Plan Básico ($300/mes)">Plan Básico</option>
+                                    <option value="Plan Pro ($500/mes)">Plan Pro</option>
+                                    <option value="Plan VIP ($800/mes)">Plan VIP</option>
+                                </select>
+                                <button type="button" id="btn-exportar-csv" class="btn-borrar-item">Exportar CSV</button>
+                                <button type="button" id="btn-borrar-registros" class="btn-eliminar-todo" style="display: none;">Eliminar todas</button>
+                            </div>
                         </div>
                         <ul id="lista-inscripciones"></ul>
                     </div>
